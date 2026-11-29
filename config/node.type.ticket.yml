@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {  }
+name: Ticket
+type: ticket
+description: 'Something to do or to fix on a project.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

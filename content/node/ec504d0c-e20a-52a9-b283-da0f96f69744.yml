@@ -1,0 +1,57 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: ec504d0c-e20a-52a9-b283-da0f96f69744
+  bundle: environment
+  default_langcode: en
+  depends:
+    57975573-aabb-5180-ad9f-340ebe5fe288: node
+    c4cd4c2a-93a4-5b00-ade7-2aafed616d1e: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Customer portal: staging'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<p>Staging sleeps when nobody uses it for a day.</p><ol><li>Open the hosting dashboard and choose the staging environment.</li><li>Press <em>Resume</em> and wait for the green mark, about two minutes.</li><li>Open the site URL and sign in with your own account.</li></ol><p>If it does not wake up, follow the runbook "Start the staging site".</p>'
+      format: content_format
+      summary: ''
+  field_branch:
+    -
+      value: release/1.5
+  field_environmenttype:
+    -
+      value: staging
+  field_project:
+    -
+      entity: 57975573-aabb-5180-ad9f-340ebe5fe288
+  field_release:
+    -
+      entity: c4cd4c2a-93a4-5b00-ade7-2aafed616d1e
+  field_siteurl:
+    -
+      uri: 'https://staging.portal.example.com'
+      title: ''
+      options: {  }

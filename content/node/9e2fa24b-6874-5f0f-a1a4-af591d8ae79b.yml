@@ -1,0 +1,57 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 9e2fa24b-6874-5f0f-a1a4-af591d8ae79b
+  bundle: environment
+  default_langcode: en
+  depends:
+    57975573-aabb-5180-ad9f-340ebe5fe288: node
+    a804600c-adf4-5491-8161-3c2ff0c57d80: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Customer portal: production'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<p>Always on. Only the project lead deploys to production, with the runbook "Deploy a release".</p>'
+      format: content_format
+      summary: ''
+  field_branch:
+    -
+      value: 1.4.0
+  field_environmenttype:
+    -
+      value: production
+  field_project:
+    -
+      entity: 57975573-aabb-5180-ad9f-340ebe5fe288
+  field_release:
+    -
+      entity: a804600c-adf4-5491-8161-3c2ff0c57d80
+  field_siteurl:
+    -
+      uri: 'https://portal.example.com'
+      title: ''
+      options: {  }

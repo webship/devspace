@@ -1,0 +1,213 @@
+name: 'Dev Space'
+description: 'A private home on the web for a software team: its projects, environments, releases, runbooks and tickets, and Dev guide, an avatar that answers from them and helps with the day''s work.'
+type: Site
+recipes:
+  - drupal_cms_site_template_base
+  # Drupal CMS's AI: AI agents, the AI dashboard, alt text, and the choice
+  # of amazee.ai, OpenAI or Anthropic as the provider.
+  - drupal_cms_ai
+  # Webpage: the Webpage content type for the space's public and simple
+  # pages, built with Display Builder, and a contact form.
+  - modules/contrib/webpage/recipes/default
+# Every module whose configuration an action below changes is listed: recipe
+# validation does not count modules that come in as dependencies.
+install:
+  - block
+  - datetime
+  - file
+  - link
+  - node
+  - options
+  - system
+  - taxonomy
+  - text
+  - user
+  - views
+  - avatar
+  - ai
+  - ai_assistant_api
+  - ai_chatbot
+  - ai_avatar
+  - avatar_space
+  # The voice of the guide: ElevenLabs, a text to speech provider of Drupal AI.
+  - key
+  - elevenlabs
+  # The dashboards, built with Display Builder.
+  - display_builder
+  - webdashboard
+  - toolbar
+  # The consent settings of the guide's chat.
+  - klaro
+config:
+  # Dev Space and Test Space share Project, Release and Team member, and the
+  # two templates ship the same files for them: the one applied second finds
+  # them there and leaves them as they are.
+  strict: false
+  import:
+    # Optional config of modules a recipe installs is not created: the
+    # Display Builder profile the dashboards are built with.
+    display_builder:
+      - display_builder.profile.default
+  actions:
+    # The administration theme, Gin, is the theme of the whole space.
+    system.theme:
+      simpleConfigUpdate:
+        default: gin
+    # The Dev Space colors, and the toolbar at the top: the left of the page
+    # is the guide's chat.
+    gin.settings:
+      simpleConfigUpdate:
+        classic_toolbar: horizontal
+        preset_accent_color: custom
+        accent_color: '#3730a3'
+        preset_focus_color: custom
+        focus_color: '#312e81'
+    avatar_space.settings:
+      simpleConfigUpdate:
+        top_toolbar: true
+        # Team members are private: the team, with "View private people", and
+        # the person themselves (through the account their profile links to)
+        # see a team member's profile. Clients and product owners do not.
+        private_people:
+          - teammember
+    system.site:
+      simpleConfigUpdate:
+        # The front page is the dashboard of the person who is logged in.
+        page.front: /admin/webdashboard
+        # The space is private: people who are not signed in are asked to
+        # sign in.
+        page.403: /user/login
+    # The space's content is published as it is saved: the site starts with
+    # Page alone in the editorial workflow.
+    workflows.workflow.basic_editorial:
+      setProperties:
+        type_settings.entity_types.node:
+          - page
+    # The ElevenLabs key is the Key module's "elevenlabs" key, read from the
+    # ELEVENLABS_API_KEY environment variable: no key is kept in configuration.
+    elevenlabs.settings:
+      simpleConfigUpdate:
+        api_key: elevenlabs
+    # The guide is how the space works: its chat loads without asking.
+    klaro.klaro_app.deepchat:
+      setProperties:
+        default: true
+        required: true
+    # Everyone logs in to use the space, its avatar and its AI: after
+    # logging in, people land on the dashboard of their role.
+    webdashboard.settings:
+      simpleConfigUpdate:
+        redirect_after_login: true
+    user.role.anonymous:
+      setProperties:
+        permissions:
+          - 'use klaro'
+    # Drupal CMS's content editors have a dashboard too. Administrators see
+    # every dashboard, theirs first.
+    ?user.role.content_editor:
+      grantPermissions:
+        - 'can view devcontenteditor webdashboard'
+    user.role.projectlead:
+      createIfNotExists:
+        id: projectlead
+        label: 'Project lead'
+      grantPermissions:
+        # Pages of the space, built with Display Builder (Webpage).
+        - 'create webpage content'
+        - 'edit any webpage content'
+        - 'delete any webpage content'
+        # Its dashboard, where its people land after they log in.
+        - 'can view devprojectlead webdashboard'
+        - 'access content'
+        - 'talk to avatars'
+        - 'use avatar cameras'
+        - 'access deepchat api'
+        - 'access content overview'
+        - 'access toolbar'
+        - 'view private people'
+        - 'manage avatar memories'
+        - 'create project content'
+        - 'edit any project content'
+        - 'delete any project content'
+        - 'create release content'
+        - 'edit any release content'
+        - 'delete any release content'
+        - 'create teammember content'
+        - 'edit any teammember content'
+        - 'delete any teammember content'
+        - 'create environment content'
+        - 'edit any environment content'
+        - 'delete any environment content'
+        - 'create runbook content'
+        - 'edit any runbook content'
+        - 'delete any runbook content'
+        - 'create ticket content'
+        - 'edit any ticket content'
+        - 'delete any ticket content'
+        - 'access taxonomy overview'
+        - 'create terms in teamtopic'
+        - 'edit terms in teamtopic'
+        - 'delete terms in teamtopic'
+    user.role.developer:
+      createIfNotExists:
+        id: developer
+        label: Developer
+      grantPermissions:
+        # Its dashboard, where its people land after they log in.
+        - 'can view devdeveloper webdashboard'
+        - 'access content'
+        - 'talk to avatars'
+        - 'use avatar cameras'
+        - 'access deepchat api'
+        - 'access content overview'
+        - 'access toolbar'
+        - 'view private people'
+        - 'manage avatar memories'
+        - 'create release content'
+        - 'edit any release content'
+        - 'create environment content'
+        - 'edit any environment content'
+        - 'create runbook content'
+        - 'edit any runbook content'
+        - 'create ticket content'
+        - 'edit any ticket content'
+        - 'edit any project content'
+    user.role.devtester:
+      createIfNotExists:
+        id: devtester
+        label: 'Dev tester'
+      grantPermissions:
+        # Its dashboard, where its people land after they log in.
+        - 'can view devdevtester webdashboard'
+        - 'access content'
+        - 'talk to avatars'
+        - 'use avatar cameras'
+        - 'access deepchat api'
+        - 'access content overview'
+        - 'access toolbar'
+        - 'view private people'
+        - 'manage avatar memories'
+        - 'create ticket content'
+        - 'edit any ticket content'
+    user.role.devclient:
+      createIfNotExists:
+        id: devclient
+        label: 'Dev client'
+      grantPermissions:
+        # Its dashboard, where its people land after they log in.
+        - 'can view devdevclient webdashboard'
+        - 'access content'
+        - 'talk to avatars'
+        - 'access deepchat api'
+        - 'create ticket content'
+        - 'edit own ticket content'
+    # On a site that has Test Space already, administrators get the guide
+    # of this template, the one applied last: two chat panels do not fit on
+    # one page. The people of Test Space keep their Test guide.
+    ?block.block.gin_testchat:
+      setProperties:
+        visibility.user_role.roles:
+          qalead: qalead
+          tester: tester
+          testdeveloper: testdeveloper
+          productowner: productowner

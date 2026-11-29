@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {  }
+name: Environment
+type: environment
+description: 'A place a project runs: local, development, staging or production, with its URL and branch.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

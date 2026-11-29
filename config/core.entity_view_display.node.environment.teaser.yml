@@ -1,0 +1,74 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.environment.body
+    - field.field.node.environment.field_branch
+    - field.field.node.environment.field_environmenttype
+    - field.field.node.environment.field_project
+    - field.field.node.environment.field_release
+    - field.field.node.environment.field_siteurl
+    - node.type.environment
+  module:
+    - link
+    - options
+    - text
+    - user
+id: node.environment.teaser
+targetEntityType: node
+bundle: environment
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: above
+    settings:
+      trim_length: 300
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
+  field_branch:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_environmenttype:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_project:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_siteurl:
+    type: link
+    label: inline
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_release: true
+  links: true

@@ -1,0 +1,42 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: d91ab9c4-acc4-5855-b620-01c9f85e5d0c
+  bundle: runbook
+  default_langcode: en
+  depends:
+    57975573-aabb-5180-ad9f-340ebe5fe288: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Start the staging site'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<ol><li>Open the hosting dashboard and choose the staging environment of the customer portal.</li><li>Press <em>Resume</em>. Wait for the green mark.</li><li>Open https://staging.portal.example.com. A maintenance page for more than five minutes means the deploy hook failed: read the deploy log.</li><li>Run the smoke test: sign in, open an order, download an invoice.</li><li>Still down? Ask Tomas Beran, who looks after staging.</li></ol>'
+      format: content_format
+      summary: ''
+  field_project:
+    -
+      entity: 57975573-aabb-5180-ad9f-340ebe5fe288

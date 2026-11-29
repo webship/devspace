@@ -1,0 +1,49 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: aaaed5ab-1c32-58d0-a582-f6021e057df8
+  bundle: ticket
+  default_langcode: en
+  depends:
+    6a5dd90d-76b9-5871-8068-dbd97a53a2fd: node
+    e3d30331-8b70-5652-96d1-d2f48b016fb3: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Notify when an order ships'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<p>A push notification with the carrier and the expected day.</p>'
+      format: content_format
+      summary: ''
+  field_project:
+    -
+      entity: 6a5dd90d-76b9-5871-8068-dbd97a53a2fd
+  field_release:
+    -
+      entity: e3d30331-8b70-5652-96d1-d2f48b016fb3
+  field_ticketstatus:
+    -
+      value: open

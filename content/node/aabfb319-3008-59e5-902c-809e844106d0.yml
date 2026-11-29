@@ -1,0 +1,42 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: aabfb319-3008-59e5-902c-809e844106d0
+  bundle: runbook
+  default_langcode: en
+  depends:
+    57975573-aabb-5180-ad9f-340ebe5fe288: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Roll back a release'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<ol><li>In the pipeline of the previous tag, press <em>Promote to production</em> again.</li><li>Restore the database backup taken before the deploy, if the release changed the data.</li><li>Open a ticket that says what went wrong, and tell the project lead.</li></ol>'
+      format: content_format
+      summary: ''
+  field_project:
+    -
+      entity: 57975573-aabb-5180-ad9f-340ebe5fe288

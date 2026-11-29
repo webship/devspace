@@ -1,0 +1,53 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 1f2ed882-7405-501d-90b1-a4bc60a87307
+  bundle: environment
+  default_langcode: en
+  depends:
+    57975573-aabb-5180-ad9f-340ebe5fe288: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Customer portal: local'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<ol><li>Clone the repository.</li><li>Run <code>ddev start</code>, then <code>ddev composer install</code>.</li><li>Run <code>ddev drush site:install --existing-config</code>.</li><li>Open the site URL.</li></ol>'
+      format: content_format
+      summary: ''
+  field_branch:
+    -
+      value: 'your working branch'
+  field_environmenttype:
+    -
+      value: local
+  field_project:
+    -
+      entity: 57975573-aabb-5180-ad9f-340ebe5fe288
+  field_siteurl:
+    -
+      uri: 'https://customer-portal.ddev.site'
+      title: ''
+      options: {  }

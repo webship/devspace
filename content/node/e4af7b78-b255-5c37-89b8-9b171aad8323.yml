@@ -1,0 +1,42 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: e4af7b78-b255-5c37-89b8-9b171aad8323
+  bundle: runbook
+  default_langcode: en
+  depends:
+    57975573-aabb-5180-ad9f-340ebe5fe288: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Deploy a release'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<ol><li>The release is "In testing" and its last test run passed.</li><li>Tag the release branch with the version.</li><li>The pipeline builds the tag and deploys it to staging. Check it there.</li><li>Press <em>Promote to production</em> in the pipeline.</li><li>Set the release to "Released" here, with today as its date.</li></ol>'
+      format: content_format
+      summary: ''
+  field_project:
+    -
+      entity: 57975573-aabb-5180-ad9f-340ebe5fe288

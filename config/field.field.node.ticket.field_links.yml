@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_links
+    - node.type.ticket
+  module:
+    - link
+id: node.ticket.field_links
+field_name: field_links
+entity_type: node
+bundle: ticket
+label: Links
+description: 'Such as the report that shows the failure.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link
