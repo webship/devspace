@@ -1,0 +1,14 @@
+{
+    "name": "drupal/devspace",
+    "description": "A private home on the web for a software team, with an avatar guide that answers from its projects, releases and runbooks. A Drupal CMS site template.",
+    "type": "drupal-recipe",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://www.drupal.org/project/devspace",
+    "support": {
+        "issues": "https://git.drupalcode.org/project/devspace/-/work_items",
+        "source": "https://git.drupalcode.org/project/devspace"
+    },
+    "require": {
+        "drupal/core": "^11.4 || ^12"
+    }
+}
