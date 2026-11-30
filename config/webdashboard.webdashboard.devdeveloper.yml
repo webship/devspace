@@ -4,20 +4,34 @@ dependencies:
   config:
     - display_builder.profile.default
   module:
+    - avatar_space
     - ui_patterns
 id: devdeveloper
 admin_label: Developer
-category: 'Dev Space'
+category: Dev Space
 frontend: false
 weight: -8
 profile: default
 sources:
-  -
-    node_id: devdeveloper_layout
+  - node_id: devdeveloper_space_cards
+    source_id: block
+    source:
+      plugin_id: webdashboard_item:space_cards
+      webdashboard_item:space_cards:
+        label: ''
+        label_display: '0'
+        links:
+          environment: /environments
+          runbook: /runbooks
+          ticket: /tickets
+          project: /projects
+          release: /releases
+          teammember: /team
+  - node_id: devdeveloper_layout
     source_id: component
     source:
       component:
-        component_id: 'webdashboard:dashboard_two_one'
+        component_id: webdashboard:dashboard_two_one
         props:
           reverse:
             source_id: checkbox
@@ -26,59 +40,53 @@ sources:
         slots:
           one:
             sources:
-              -
-                node_id: devdeveloper_welcome
+              - node_id: devdeveloper_welcome
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:welcome'
-                  'webdashboard_item:welcome':
+                  plugin_id: webdashboard_item:welcome
+                  webdashboard_item:welcome:
                     label: ''
                     label_display: '0'
           two:
             sources:
-              -
-                node_id: devdeveloper_add_content_menu
+              - node_id: devdeveloper_add_content_menu
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:add_content_menu'
-                  'webdashboard_item:add_content_menu':
+                  plugin_id: webdashboard_item:add_content_menu
+                  webdashboard_item:add_content_menu:
                     label: Add
                     label_display: visible
-              -
-                node_id: devdeveloper_devenvironments_embed_1
+              - node_id: devdeveloper_devenvironments_embed_1
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:view_embed'
-                  'webdashboard_item:view_embed':
+                  plugin_id: webdashboard_item:view_embed
+                  webdashboard_item:view_embed:
                     label: Environments
                     label_display: visible
-                    view: 'devenvironments:embed_1'
+                    view: devenvironments:embed_1
           three:
             sources:
-              -
-                node_id: devdeveloper_devtickets_embed_assigned
+              - node_id: devdeveloper_devtickets_embed_assigned
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:view_embed'
-                  'webdashboard_item:view_embed':
-                    label: 'My tickets'
+                  plugin_id: webdashboard_item:view_embed
+                  webdashboard_item:view_embed:
+                    label: My tickets
                     label_display: visible
-                    view: 'devtickets:embed_assigned'
-              -
-                node_id: devdeveloper_spacereleases_embed_1
+                    view: devtickets:embed_assigned
+              - node_id: devdeveloper_spacereleases_embed_1
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:view_embed'
-                  'webdashboard_item:view_embed':
+                  plugin_id: webdashboard_item:view_embed
+                  webdashboard_item:view_embed:
                     label: Releases
                     label_display: visible
-                    view: 'spacereleases:embed_1'
-              -
-                node_id: devdeveloper_spacetesting_embed_1
+                    view: spacereleases:embed_1
+              - node_id: devdeveloper_spacetesting_embed_1
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:view_embed'
-                  'webdashboard_item:view_embed':
-                    label: 'Test runs and defects'
+                  plugin_id: webdashboard_item:view_embed
+                  webdashboard_item:view_embed:
+                    label: Test runs and defects
                     label_display: visible
-                    view: 'spacetesting:embed_1'
+                    view: spacetesting:embed_1
