@@ -1,0 +1,33 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 08d27175-0b93-5aa9-bfff-94023619e1ac
+  bundle: ticket
+  default_langcode: en
+  depends:
+    57975573-aabb-5180-ad9f-340ebe5fe288: node
+    c4cd4c2a-93a4-5b00-ade7-2aafed616d1e: node
+default:
+  revision_uid:
+    - target_id: 0
+  status:
+    - value: true
+  uid:
+    - target_id: 0
+  title:
+    - value: Translate the portal into Arabic
+  promote:
+    - value: false
+  sticky:
+    - value: false
+  revision_translation_affected:
+    - value: true
+  body:
+    - value: <p>Translate the portal into Arabic.</p>
+      format: content_format
+  field_project:
+    - entity: 57975573-aabb-5180-ad9f-340ebe5fe288
+  field_release:
+    - entity: c4cd4c2a-93a4-5b00-ade7-2aafed616d1e
+  field_ticketstatus:
+    - value: open

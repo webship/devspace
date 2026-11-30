@@ -39,6 +39,18 @@ it after they log in. Each list shows the most pressing items first, with a date
 - **Dev tester**: Test runs and defects, Tickets I sent, Releases, what they may add, Environments, a welcome card.
 - **Dev client**: My tickets, Releases, Projects, what they may add, a welcome card.
 
+## Demo content
+
+The template comes with a software team to try it with: two projects, releases, environments, runbooks and tickets. Its team is the same as Test Space's, and their accounts are the same, so both spaces can share a site.
+
+Test users, with no password: log in as one with `drush uli NAME`, or set a
+password first. Delete them, or block them, before the site goes live.
+
+- Testers: `jonas.keller`, `priya.raman`
+- Project lead: `maya.lindqvist`
+- Client: `client.demo`
+- Developers: `aiko.mori`, `lucia.ferro`, `tomas.beran`
+
 ## Avatar Agent
 
 The space is built for the Avatar Agent of [AI Avatar](https://www.drupal.org/project/ai_avatar): people talk to the Dev guide, hands free, and it does the work

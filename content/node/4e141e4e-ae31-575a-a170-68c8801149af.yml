@@ -1,0 +1,33 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 4e141e4e-ae31-575a-a170-68c8801149af
+  bundle: ticket
+  default_langcode: en
+  depends:
+    57975573-aabb-5180-ad9f-340ebe5fe288: node
+    c4cd4c2a-93a4-5b00-ade7-2aafed616d1e: node
+default:
+  revision_uid:
+    - target_id: 0
+  status:
+    - value: true
+  uid:
+    - target_id: 0
+  title:
+    - value: Faster search on the orders page
+  promote:
+    - value: false
+  sticky:
+    - value: false
+  revision_translation_affected:
+    - value: true
+  body:
+    - value: <p>Faster search on the orders page.</p>
+      format: content_format
+  field_project:
+    - entity: 57975573-aabb-5180-ad9f-340ebe5fe288
+  field_release:
+    - entity: c4cd4c2a-93a4-5b00-ade7-2aafed616d1e
+  field_ticketstatus:
+    - value: inprogress
