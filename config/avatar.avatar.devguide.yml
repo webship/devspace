@@ -12,6 +12,65 @@ dependencies:
     - ai_avatar
 third_party_settings:
   ai_avatar:
+    actions:
+      -
+        id: draft_ticket
+        label: 'Draft a ticket'
+        operation: create
+        bundle: ticket
+        roles:
+          - developer
+          - devtester
+          - projectlead
+          - devclient
+        fields:
+          - body
+          - field_project
+          - field_release
+          - field_related
+          - field_links
+          - field_assignee
+        user_field: ''
+      -
+        id: update_ticket
+        label: 'Move a ticket on'
+        operation: update
+        bundle: ticket
+        roles:
+          - developer
+          - devtester
+          - projectlead
+        fields:
+          - field_ticketstatus
+          - field_assignee
+        user_field: ''
+      -
+        id: add_runbook
+        label: 'Write a runbook'
+        operation: create
+        bundle: runbook
+        roles:
+          - developer
+          - projectlead
+        fields:
+          - body
+          - field_project
+        user_field: ''
+      -
+        id: add_release
+        label: 'Plan a release'
+        operation: create
+        bundle: release
+        roles:
+          - projectlead
+        fields:
+          - body
+          - field_project
+          - field_version
+          - field_branch
+          - field_releasedate
+          - field_releasestatus
+        user_field: ''
     speech:
       provider_model: elevenlabs__eleven_multilingual_v2
       voice: 'Rajab Natshah - Tech Explainer :: flyp4UeUiVSc0DghIDli'
