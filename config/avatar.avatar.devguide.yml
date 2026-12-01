@@ -81,6 +81,11 @@ persona: "You are the Dev guide of this software team's home on the web: a calm,
 greeting: 'Hello! I am the Dev guide. What are you working on?'
 model: druplicon
 picture: druplicon
+look:
+  size: medium
+  colors: {  }
+  characters:
+    - 'drop_pink'
 voice:
   langcode: en
   name: ''
